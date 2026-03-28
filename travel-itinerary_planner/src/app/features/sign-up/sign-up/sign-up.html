@@ -1,0 +1,196 @@
+<!-- <p>sign-up works!</p> -->
+<!-- sign-up.html -->
+
+<div class="grid grid-cols-1 md:grid-cols-2 min-h-screen">
+
+  <!-- ══ LEFT BRAND PANEL ══ -->
+  <div class="hidden md:flex flex-col justify-between bg-[#16120e] px-12 py-12 relative overflow-hidden">
+
+    <div class="absolute inset-0 opacity-10"
+      style="background-image:radial-gradient(#f7f2ea 1px,transparent 1px);background-size:28px 28px;pointer-events:none;">
+    </div>
+    <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full pointer-events-none"
+      style="background:radial-gradient(circle,rgba(212,88,26,.3),transparent 70%)"></div>
+    <div class="absolute -bottom-28 left-10 w-72 h-72 rounded-full pointer-events-none"
+      style="background:radial-gradient(circle,rgba(26,107,158,.2),transparent 70%)"></div>
+
+    <!-- Logo -->
+    <div class="flex items-center gap-2 relative z-10">
+      <div class="w-2.5 h-2.5 rounded-full bg-[#d4581a]"></div>
+      <span class="text-[#f7f2ea] font-bold text-xl" style="font-family:'Cormorant Garamond',serif">WanderPlan</span>
+    </div>
+
+    <!-- Hero -->
+    <div class="relative z-10">
+      <h1 class="text-[#f7f2ea] text-5xl font-bold leading-tight mb-5"
+        style="font-family:'Cormorant Garamond',serif">
+        Join<br/>
+        <em class="text-[#d4581a] not-italic">thousands</em><br/>
+        of explorers.
+      </h1>
+      <p class="text-[#8a7f74] text-base max-w-sm leading-relaxed">
+        Create your free account and start building unforgettable itineraries in minutes.
+      </p>
+    </div>
+
+    <!-- Features -->
+    <div class="flex flex-col gap-4 relative z-10">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-[rgba(212,88,26,.2)]">🆓</div>
+        <div>
+          <p class="text-[#f7f2ea] text-sm font-medium">100% Free</p>
+          <span class="text-[#8a7f74] text-xs">No credit card needed</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-[rgba(26,107,158,.2)]">☁️</div>
+        <div>
+          <p class="text-[#f7f2ea] text-sm font-medium">Cloud Sync</p>
+          <span class="text-[#8a7f74] text-xs">Access from any device</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-[rgba(45,122,80,.2)]">🔒</div>
+        <div>
+          <p class="text-[#f7f2ea] text-sm font-medium">Secure & Private</p>
+          <span class="text-[#8a7f74] text-xs">Your data stays yours</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-[rgba(184,134,27,.2)]">✈️</div>
+        <div>
+          <p class="text-[#f7f2ea] text-sm font-medium">Smart Itineraries</p>
+          <span class="text-[#8a7f74] text-xs">Day-by-day trip planning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ RIGHT FORM PANEL ══ -->
+  <div class="flex items-center justify-center bg-[#f7f2ea] px-6 py-10 relative overflow-hidden">
+
+    <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[rgba(212,88,26,.07)] pointer-events-none"></div>
+
+    <div class="w-full max-w-md relative z-10">
+
+      <!-- Mobile logo -->
+      <div class="flex items-center gap-2 mb-8 md:hidden">
+        <div class="w-2 h-2 rounded-full bg-[#d4581a]"></div>
+        <span class="text-[#16120e] font-bold text-xl" style="font-family:'Cormorant Garamond',serif">WanderPlan</span>
+      </div>
+
+      <!-- Header -->
+      <div class="mb-7">
+        <div class="inline-flex items-center gap-1.5 bg-[#fdeee6] text-[#d4581a] px-3 py-1.5 rounded-full text-xs font-semibold mb-3">
+          🚀 Create Account
+        </div>
+        <h2 class="text-[#16120e] mb-1.5" style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700">
+          Join WanderPlan
+        </h2>
+        <p class="text-[#8a7f74] text-sm">Start your travel planning journey today — it's free</p>
+      </div>
+
+      <!-- Form -->
+      <form (ngSubmit)="onSubmit(myform)" #myform="ngForm">
+
+        <!-- Full Name -->
+        <div class="mb-4">
+          <label class="block text-xs font-semibold text-[#8a7f74] uppercase tracking-wider mb-1.5">Full Name *</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base pointer-events-none">👤</span>
+            <input
+              type="text"
+              name="name"
+              [(ngModel)]="user.name"
+              placeholder="John Doe"
+              class="w-full pl-10 pr-4 py-3 border-[1.5px] border-[#ddd3c2] rounded-xl text-sm bg-[#fefcf8] text-[#16120e] outline-none transition-all focus:border-[#1a6b9e] focus:shadow-[0_0_0_3px_rgba(26,107,158,.1)]"
+            />
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-4">
+          <label class="block text-xs font-semibold text-[#8a7f74] uppercase tracking-wider mb-1.5">Email Address *</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base pointer-events-none">📧</span>
+            <input
+              type="email"
+              name="email"
+              [(ngModel)]="user.email"
+              placeholder="you@example.com"
+              class="w-full pl-10 pr-4 py-3 border-[1.5px] border-[#ddd3c2] rounded-xl text-sm bg-[#fefcf8] text-[#16120e] outline-none transition-all focus:border-[#1a6b9e] focus:shadow-[0_0_0_3px_rgba(26,107,158,.1)]"
+            />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-4">
+          <label class="block text-xs font-semibold text-[#8a7f74] uppercase tracking-wider mb-1.5">Password *</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base pointer-events-none">🔒</span>
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              name="password"
+              [(ngModel)]="user.password"
+              placeholder="Min. 6 characters"
+              class="w-full pl-10 pr-11 py-3 border-[1.5px] border-[#ddd3c2] rounded-xl text-sm bg-[#fefcf8] text-[#16120e] outline-none transition-all focus:border-[#1a6b9e] focus:shadow-[0_0_0_3px_rgba(26,107,158,.1)]"
+            />
+            <button type="button"
+              class="absolute right-3 top-1/2 -translate-y-1/2 bg-transparent border-none cursor-pointer text-sm text-[#8a7f74] hover:text-[#16120e] transition-colors"
+              (click)="showPassword = !showPassword">
+              {{ showPassword ? '🙈' : '👁' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mb-5">
+          <label class="block text-xs font-semibold text-[#8a7f74] uppercase tracking-wider mb-1.5">Confirm Password *</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base pointer-events-none">🔒</span>
+            <input
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              name="confirmPassword"
+              [(ngModel)]="user.confirmPassword"
+              placeholder="Repeat your password"
+              class="w-full pl-10 pr-11 py-3 border-[1.5px] border-[#ddd3c2] rounded-xl text-sm bg-[#fefcf8] text-[#16120e] outline-none transition-all focus:border-[#1a6b9e] focus:shadow-[0_0_0_3px_rgba(26,107,158,.1)]"
+            />
+            <button type="button"
+              class="absolute right-3 top-1/2 -translate-y-1/2 bg-transparent border-none cursor-pointer text-sm text-[#8a7f74] hover:text-[#16120e] transition-colors"
+              (click)="showConfirmPassword = !showConfirmPassword">
+              {{ showConfirmPassword ? '🙈' : '👁' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Error message -->
+        @if (errorMsg) {
+          <div class="bg-[#fdecea] text-[#c0392b] border border-[rgba(192,57,43,.2)] rounded-xl px-4 py-2.5 text-sm mb-4">
+            ❌ {{ errorMsg }}
+          </div>
+        }
+
+        <!-- Submit button -->
+        <button
+          type="submit"
+          [disabled]="isLoading"
+          class="w-full py-3.5 bg-[#16120e] text-[#f7f2ea] rounded-xl text-sm font-semibold cursor-pointer transition-all mb-4 flex items-center justify-center gap-2 hover:bg-[#d4581a] hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(212,88,26,.3)] disabled:opacity-40 disabled:cursor-not-allowed disabled:translate-y-0 disabled:shadow-none">
+          @if (isLoading) {
+            <span class="w-4 h-4 border-2 border-[rgba(247,242,234,.3)] border-t-[#f7f2ea] rounded-full animate-spin"></span>
+          } @else {
+            Create Account 🚀
+          }
+        </button>
+
+      </form>
+
+      <!-- Switch to login -->
+      <p class="text-center text-sm text-[#8a7f74]">
+        Already have an account?
+        <a routerLink="/login" class="text-[#1a6b9e] font-semibold hover:underline">Sign In →</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>
